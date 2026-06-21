@@ -10,11 +10,8 @@ export default function App() {
   return (
     <div className="app">
       <header>
-        <h1>🔎 Search Typeahead System</h1>
-        <p className="subtitle">
-          Prefix suggestions over a 150k-query dataset · distributed cache with
-          consistent hashing · recency-aware trending · batched writes
-        </p>
+        <h1>Search Typeahead</h1>
+        <p className="subtitle">Type to search · suggestions update as you type</p>
       </header>
 
       <MetricsBar refreshKey={refreshKey} />
@@ -25,11 +22,7 @@ export default function App() {
       </main>
 
       <footer>
-        <p>
-          Type to get suggestions (debounced). Press Enter or click Search to
-          submit — the count update is batched, then reflected in suggestions and
-          trending.
-        </p>
+        <p>Press Enter or click Search to submit a query.</p>
       </footer>
     </div>
   );

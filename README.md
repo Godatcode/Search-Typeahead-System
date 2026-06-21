@@ -114,7 +114,24 @@ python benchmarks/benchmark.py --base http://127.0.0.1:8077   # writes docs/PERF
 python benchmarks/consistent_hash_demo.py                      # key-distribution / remap proof
 ```
 
-## 6. Repository layout
+## 6. Screenshots / demo
+
+| Typeahead suggestions | Recency-aware trending | Basic (count) trending |
+|---|---|---|
+| ![suggestions](docs/screenshots/02-suggestions.png) | ![recency](docs/screenshots/04-trending-recency.png) | ![basic](docs/screenshots/05-trending-basic.png) |
+
+Notice the trending difference: `iphone 15` (just searched a few times) is **#1 in
+recency mode** — above million-count queries — but **not even top-10 in basic
+mode**. That is the recency ranking working.
+
+Screenshots are auto-generated with Playwright (system Chrome):
+
+```bash
+cd frontend && npm i --no-save playwright
+node frontend/screenshots.mjs   # writes docs/screenshots/*.png
+```
+
+## 7. Repository layout
 
 ```
 backend/      FastAPI app + all backend modules (see docs/ARCHITECTURE.md)
@@ -124,7 +141,7 @@ benchmarks/   performance benchmark + consistent-hashing demo
 docs/         architecture, API, performance, trade-offs, viva guide
 ```
 
-## 7. Configuration
+## 8. Configuration
 
 All tunables (cache nodes, TTL, batch size, flush interval, trending decay, etc.)
 live in `backend/config.py` and can be overridden with environment variables.
