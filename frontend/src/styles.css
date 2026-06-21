@@ -1,0 +1,222 @@
+:root {
+  --bg: #0f1220;
+  --panel: #181c2f;
+  --panel-2: #1f2440;
+  --text: #e7e9f3;
+  --muted: #9aa0bd;
+  --accent: #6c8cff;
+  --accent-2: #36d399;
+  --border: #2a2f4c;
+  --danger: #ff6b6b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 600px at 50% -10%, #1b2140 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+header h1 {
+  margin: 0 0 6px;
+  font-size: 1.8rem;
+}
+
+.subtitle {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.metrics-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.metrics-bar b {
+  color: var(--accent-2);
+  font-weight: 600;
+}
+
+/* search box ------------------------------------------------------------- */
+.searchbox {
+  position: relative;
+  margin-bottom: 34px;
+}
+.input-row {
+  display: flex;
+  gap: 10px;
+}
+.search-input {
+  flex: 1;
+  padding: 14px 16px;
+  font-size: 1.05rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  outline: none;
+}
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108, 140, 255, 0.2);
+}
+.search-btn {
+  padding: 0 22px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.search-btn:hover {
+  filter: brightness(1.08);
+}
+
+.dropdown {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 6px;
+  position: absolute;
+  z-index: 5;
+  width: 100%;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.source-tag {
+  font-size: 0.7rem;
+  color: var(--muted);
+  padding: 4px 10px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.suggestion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.suggestion.active {
+  background: rgba(108, 140, 255, 0.18);
+}
+.s-count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.85rem;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 8px 4px;
+}
+.error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  padding: 8px 4px;
+}
+.searched {
+  margin-top: 10px;
+  color: var(--accent-2);
+  font-weight: 600;
+}
+.cache-info {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* trending --------------------------------------------------------------- */
+.trending {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+}
+.trending-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.trending-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.toggle {
+  display: flex;
+  gap: 6px;
+  background: var(--panel-2);
+  padding: 4px;
+  border-radius: 10px;
+}
+.toggle button {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+.toggle button.on {
+  background: var(--accent);
+  color: white;
+}
+.trending-list {
+  margin: 14px 0 6px;
+  padding-left: 22px;
+}
+.trending-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.t-meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.t-recent {
+  color: var(--accent-2);
+  font-style: normal;
+}
+.trending-note {
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin: 8px 0 0;
+}
+
+footer {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
